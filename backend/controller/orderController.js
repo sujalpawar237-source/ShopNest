@@ -16,10 +16,14 @@ const createOrder = async (req, res) => {
         paymentId,
       });
       await order.save();
-      // Send order confirmation email
+      // Send order confirmation email (non-blocking)
       const message = `Dear ${req.user.name},\n\nThank you for your order! Your order has been successfully placed. Here are the details of your order:\n\nOrder ID: ${order._id}\nTotal Amount: $${totalAmount}\nShipping Address: ${address}\n\nWe will notify you once your order is shipped.\n\nBest regards,\nE-commerce Team`;
 
-      await SendEmail(req.user.email, "Order Confirmation", message);
+      try {
+        await SendEmail(req.user.email, "Order Confirmation", message);
+      } catch (emailError) {
+        console.error("Order confirmation email failed:", emailError.message);
+      }
       res.status(201).json({ message: "Order created successfully", order });
     }
   } catch (error) {

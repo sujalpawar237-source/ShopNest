@@ -118,7 +118,11 @@ const emailVerification = async (req, res) => {
 
       const message = `Dear ${user.name},\n\nYour email has been successfully verified. You can now log in to your account and enjoy our services.\n\nBest regards,\nE-commerce Team`;
 
-      await sendEmail(email, "Email Verified Successfully", message);
+      try {
+        await sendEmail(email, "Email Verified Successfully", message);
+      } catch (emailError) {
+        console.error("Verification email failed:", emailError.message);
+      }
 
       return res.json({
         message: "Email verified successfully",
