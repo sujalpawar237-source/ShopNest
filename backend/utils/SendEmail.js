@@ -15,7 +15,7 @@ const SendEmail = async (to, subject, text) => {
       subject,
       text,
     };
-    await transporter.SendEmail(mailOptions);
+    await transporter.sendMail(mailOptions);
   } catch (error) {
     console.error("Error sending email:", error);
     throw new Error("Email could not be sent");

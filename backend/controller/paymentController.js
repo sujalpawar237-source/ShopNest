@@ -14,7 +14,7 @@ const createdOrder = async (req, res) => {
       receipt: crypto.randomBytes(10).toString("hex"), // Generate a random receipt ID
     };
     const order = await instance.orders.create(options);
-    res.status(200).json(order);
+    res.status(200).json({ ...order, key_id: process.env.RAZORPAY_KEY_ID });
   } catch (error) {
     res.status(500).json({ message: "Error creating order", error: error.message });
   }

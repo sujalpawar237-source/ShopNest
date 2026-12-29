@@ -24,30 +24,30 @@ const registerUser = async (req, res) => {
     // TODO: OTP sending and verification for email confirmation
     // TODO: Welcome email sending after successful registration
 
+    const otp = Math.floor(100000 + Math.random() * 900000); // Generate a 6-digit OTP
+
+    const otpToken = jwt.sign(
+      {
+        email,
+        otp,
+      },
+      process.env.JWT_SECRET,
+      {
+        expiresIn: "5m",
+      },
+    );
+
+    const message = `Welcome to ShopNest!, ${name}. Thank you for registering with us. We are excited to have you on board! Your OTP for email verification is: ${otp}`;
+
+    await sendEmail(
+      email,
+      "Welcome to ShopNest! Email Verification",
+      message,
+    );
+
     const user = await User.create({ name, email, password: hashedPassword });
 
     if (user) {
-      const otp = Math.floor(100000 + Math.random() * 900000); // Generate a 6-digit OTP
-
-      const otpToken = jwt.sign(
-        {
-          email,
-          otp,
-        },
-        process.env.JWT_SECRET,
-        {
-          expiresIn: "5m",
-        },
-      );
-
-      const message = `Welcome to ShopNest!, ${name}. Thank you for registering with us. We are excited to have you on board! Your OTP for email verification is: ${otp}`;
-
-      await sendEmail(
-        email,
-        "Welcome to ShopNest! Email Verification",
-        message,
-      );
-
       res.status(201).json({
         _id: user._id,
         name: user.name,
