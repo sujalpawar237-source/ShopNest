@@ -39,11 +39,15 @@ const registerUser = async (req, res) => {
 
     const message = `Welcome to ShopNest!, ${name}. Thank you for registering with us. We are excited to have you on board! Your OTP for email verification is: ${otp}`;
 
-    await sendEmail(
-      email,
-      "Welcome to ShopNest! Email Verification",
-      message,
-    );
+    try {
+      await sendEmail(
+        email,
+        "Welcome to ShopNest! Email Verification",
+        message,
+      );
+    } catch (emailError) {
+      console.error("Welcome email failed, continuing registration:", emailError.message);
+    }
 
     const user = await User.create({ name, email, password: hashedPassword });
 
