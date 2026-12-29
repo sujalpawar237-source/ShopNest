@@ -1,7 +1,7 @@
 import React from 'react';
 import { useSelector, useDispatch } from 'react-redux';
 import { Link, useNavigate } from 'react-router-dom';
-import { removeFromCart, addToCart } from '../redux/cartSlice';
+import { removeFromCart, addToCart, clearCart } from '../redux/cartSlice';
 import '../styles/cart.css';
 
 const Cart = () => {
@@ -11,6 +11,12 @@ const Cart = () => {
 
   const handleRemove = (id) => {
     dispatch(removeFromCart(id));
+  };
+
+  const handleClearCart = () => {
+    if (window.confirm('Are you sure you want to clear your cart?')) {
+      dispatch(clearCart());
+    }
   };
 
   const handleUpdateQty = (item, qty) => {
@@ -47,6 +53,7 @@ const Cart = () => {
           </div>
           <div className="cart-summary">
             <h3>Total: ₹{totalPrice.toFixed(2)}</h3>
+            <button onClick={handleClearCart} className="btn-remove" style={{ width: '100%', marginBottom: '10px' }}>Clear Cart</button>
             <button onClick={() => navigate('/checkout')} className="btn btn-checkout">Proceed to Checkout</button>
           </div>
         </div>
